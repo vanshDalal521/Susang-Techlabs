@@ -121,6 +121,14 @@ input:focus, select:focus, textarea:focus {
   font-size: clamp(1.75rem, 2.3vw, 2.3rem);
   line-height: 1.08;
 }
+.ci-sub {
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--cream-70);
+}
 .ci-rows { position: relative; flex: 1; display: grid; align-content: end; }
 .crow {
   display: flex;
@@ -151,6 +159,8 @@ input:focus, select:focus, textarea:focus {
   color: var(--cream-50);
 }
 .crow-tx b { font-size: .97rem; font-weight: 600; letter-spacing: .005em; color: var(--cream); }
+.crow-tx a { text-decoration: none; }
+.crow-tx a:hover b { color: var(--accent-soft); }
 
 @media (max-width: 980px) {
   .cg { grid-template-columns: 1fr; }
@@ -176,6 +186,20 @@ input:focus, select:focus, textarea:focus {
   gap: clamp(28px, 4vw, 64px);
   padding-bottom: clamp(36px, 4vw, 56px);
 }
+.fg.fg-5 {
+  grid-template-columns: 1.35fr 1.15fr .95fr .85fr 1.05fr;
+  gap: clamp(24px, 3vw, 48px);
+}
+.foot-motto {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+.foot-hours { font-size: .8rem !important; color: var(--cream-50) !important; }
 .foot h4 {
   margin-bottom: 18px;
   font-family: var(--mono);
@@ -197,7 +221,7 @@ input:focus, select:focus, textarea:focus {
   gap: 16px;
   flex-wrap: wrap;
   padding-top: 22px;
-  padding-right: clamp(64px, 6vw, 92px);
+  padding-right: clamp(78px, 7vw, 108px);
   border-top: 1px solid var(--cream-line);
   font-family: var(--mono);
   font-size: .7rem;
@@ -206,8 +230,9 @@ input:focus, select:focus, textarea:focus {
 }
 .cp a { color: var(--cream-70); text-decoration: none; transition: color .2s; }
 .cp a:hover { color: var(--cream); }
-@media (max-width: 980px) { .fg { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .fg { grid-template-columns: 1fr; gap: 34px; } }
+@media (max-width: 1120px) { .fg.fg-5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 980px) { .fg, .fg.fg-5 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .fg, .fg.fg-5 { grid-template-columns: 1fr; gap: 34px; } }
 
 /* ── WhatsApp button ──────────────────────────────────── */
 .wf {

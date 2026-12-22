@@ -1,19 +1,35 @@
 import Icon from '../components/Icon.jsx';
 import Magnetic from '../components/Magnetic.jsx';
 import Reveal from '../components/Reveal.jsx';
+import { Link } from '../router/Router.jsx';
 import { waLink } from '../data/content.js';
 
-export default function CtaBanner() {
+export default function CtaBanner({
+  kicker = 'Innovate · Transform · Succeed',
+  title = <>Let’s build <em>something great</em> together!</>,
+  text = 'Share your idea and we’ll shape it into a reliable digital product built to scale with your business.',
+  primaryLabel = 'Get Started',
+  primaryTo = '/contact',
+  whatsappHref,
+}) {
   return (
     <section className="cta">
       <div className="wrap">
         <Reveal>
-          <span className="cta-kicker">Innovate · Transform · Succeed</span>
-          <h2>Let’s build <em>something great</em> together!</h2>
-          <p>Share your idea and we’ll shape it into a digital product your customers love.</p>
+          <span className="cta-kicker">{kicker}</span>
+          <h2>{title}</h2>
+          <p>{text}</p>
           <div className="cta-acts">
-            <Magnetic><a className="btn" href="#contact">Get Started <Icon name="arrow" size={17} /></a></Magnetic>
-            <Magnetic><a className="btn wa-o" href={waLink()} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></Magnetic>
+            <Magnetic>
+              <Link className="btn" to={primaryTo}>
+                {primaryLabel} <Icon name="arrow" size={17} />
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <a className="btn wa-o" href={whatsappHref || waLink()} target="_blank" rel="noopener noreferrer">
+                Chat on WhatsApp
+              </a>
+            </Magnetic>
           </div>
         </Reveal>
       </div>

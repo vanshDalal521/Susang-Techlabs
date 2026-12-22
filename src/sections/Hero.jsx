@@ -3,6 +3,7 @@ import Icon from '../components/Icon.jsx';
 import { LogoMark } from '../components/Logo.jsx';
 import Magnetic from '../components/Magnetic.jsx';
 import Reveal from '../components/Reveal.jsx';
+import { Link } from '../router/Router.jsx';
 import { TRUST } from '../data/content.js';
 
 const BARS = [[40, 70], [62, 38], [48, 80], [78, 52], [58, 90], [92, 60], [70, 84]];
@@ -14,7 +15,6 @@ const item = {
 };
 
 export default function Hero() {
-  // pointer position inside the hero grid (0–1) gently tilts the dashboard mock
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
   const sx = useSpring(mx, { stiffness: 70, damping: 18 });
@@ -41,11 +41,11 @@ export default function Hero() {
                 <span>Innovate</span><i /><span>Transform</span><i /><span>Succeed</span>
               </motion.div>
               <motion.p variants={item} className="sub">
-                Turning ideas into impactful solutions — mobile apps, web platforms and intelligent systems built to scale with your business.
+                Turning ideas into impactful solutions — mobile apps, web platforms, cloud infrastructure, AI systems and custom enterprise software built to scale across eight key industries.
               </motion.p>
               <motion.div variants={item} className="acts">
-                <Magnetic><a className="btn accent" href="#contact">Start Your Project <Icon name="arrow" size={17} /></a></Magnetic>
-                <Magnetic><a className="btn o" href="#services">Explore Services</a></Magnetic>
+                <Magnetic><Link className="btn accent" to="/contact">Start Your Project <Icon name="arrow" size={17} /></Link></Magnetic>
+                <Magnetic><Link className="btn o" to="/services">Explore All Services</Link></Magnetic>
               </motion.div>
             </motion.div>
 
@@ -154,7 +154,7 @@ export default function Hero() {
       <div className="str">
         <div className="wrap str-in">
           {TRUST.map((t) => (
-            <Reveal key={t.title} className="str-item" delay={0.1}>
+            <Reveal key={t.title} className="str-item" delay={0.08}>
               <span className="str-ic"><Icon name={t.icon} size={22} /></span>
               <span><b>{t.title}</b><small>{t.text}</small></span>
             </Reveal>

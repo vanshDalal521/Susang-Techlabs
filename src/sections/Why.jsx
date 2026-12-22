@@ -1,7 +1,8 @@
 import Icon from '../components/Icon.jsx';
 import Magnetic from '../components/Magnetic.jsx';
 import Reveal from '../components/Reveal.jsx';
-import { WHY } from '../data/content.js';
+import { Link } from '../router/Router.jsx';
+import { PRINCIPLES, WHY } from '../data/content.js';
 
 export default function Why() {
   return (
@@ -14,11 +15,23 @@ export default function Why() {
             <span className="shead-rule" />
           </div>
           <h2>Why choose <span className="acc">Susang TechLabs</span></h2>
-          <p className="lead">Whether it’s a mobile app or an enterprise platform, the same four standards apply to every project we take on.</p>
-          <div className="mt">
-            <Magnetic><a className="btn" href="#contact">Work With Us <Icon name="arrow" size={17} /></a></Magnetic>
+          <p className="lead">Whether it’s a customer mobile app, an AI workflow or a multi-branch enterprise platform, the same four engineering standards govern every project we deliver.</p>
+
+          <div className="why-principles">
+            {PRINCIPLES.map((p) => (
+              <div className="why-prin" key={p.title}>
+                <b>{p.title}</b>
+                <p>{p.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt acts">
+            <Magnetic><Link className="btn" to="/why-us">Our Standards &amp; Story <Icon name="arrow" size={17} /></Link></Magnetic>
+            <Magnetic><Link className="btn o" to="/contact">Work With Us</Link></Magnetic>
           </div>
         </Reveal>
+
         <div className="why-list">
           {WHY.map((w, i) => (
             <Reveal key={w.title} className="why-item" delay={i * 0.08}>
@@ -28,6 +41,11 @@ export default function Why() {
               </div>
               <h3>{w.title}</h3>
               <p>{w.text}</p>
+              <ul className="mini-checks">
+                {w.details.map((d) => (
+                  <li key={d}><Icon name="check" size={14} stroke={2.4} /><span>{d}</span></li>
+                ))}
+              </ul>
             </Reveal>
           ))}
         </div>

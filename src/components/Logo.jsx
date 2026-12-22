@@ -1,3 +1,5 @@
+import { Link } from '../router/Router.jsx';
+
 export function LogoMark({ size = 40 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
@@ -15,14 +17,14 @@ export function LogoMark({ size = 40 }) {
   );
 }
 
-export default function Logo({ href = '#top' }) {
+export default function Logo({ to = '/' }) {
   return (
-    <a className="logo" href={href} aria-label="Susang TechLabs — home">
+    <Link className="logo" to={to} aria-label="Susang TechLabs — home">
       <LogoMark />
       <span className="wm">
         <b>SUSANG</b>
         <small>TECH<em>LABS</em></small>
       </span>
-    </a>
+    </Link>
   );
 }

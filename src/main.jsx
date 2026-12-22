@@ -6,6 +6,7 @@ import './styles/base.css';
 import './styles/navbar.css';
 import './styles/hero.css';
 import './styles/sections.css';
+import './styles/pages.css';
 import './styles/contact.css';
 
 createRoot(document.getElementById('root')).render(

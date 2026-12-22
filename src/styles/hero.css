@@ -347,6 +347,7 @@
   overflow: hidden;
   border-radius: 20px;
   background: #f8f3e8;
+  color: var(--ink);
 }
 .phone-top { padding: 12% 12% 11%; background: var(--pine); color: var(--cream); }
 .phone-time {
@@ -388,7 +389,7 @@
 }
 .pc-ic.alt { background: var(--accent); }
 .pc-ic svg { width: 12px; height: 12px; }
-.phone-card b { display: block; font-size: .5rem; font-weight: 800; line-height: 1.2; }
+.phone-card b { display: block; font-size: .5rem; font-weight: 800; line-height: 1.2; color: var(--ink); }
 .phone-card small { display: block; font-family: var(--mono); font-size: .4rem; letter-spacing: .02em; color: #807b6e; }
 .phone-dots { display: flex; justify-content: center; gap: 5px; padding-bottom: 10%; }
 .phone-dots i { width: 4px; height: 4px; border-radius: 50%; background: rgba(21, 25, 30, .18); }
